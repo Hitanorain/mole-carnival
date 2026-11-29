@@ -7,13 +7,11 @@
 <meta name="description" content="地鼠嘉年华 Mole Carnival：不只是打地鼠——头盔地鼠、小偷地鼠、冰冻和闪电地鼠、会扔泥巴的地鼠大王，连击开启超级锤子，还能面对面双人对战。">
 <meta name="theme-color" content="#6cc24a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236cc24a'/%3E%3Cellipse cx='32' cy='52' rx='24' ry='8' fill='%232e1b10'/%3E%3Cpath d='M14 54V30a18 17 0 0 1 36 0v24z' fill='%23c98f5e'/%3E%3Ccircle cx='25' cy='28' r='3.2' fill='%23222'/%3E%3Ccircle cx='39' cy='28' r='3.2' fill='%23222'/%3E%3Cellipse cx='32' cy='35' rx='4' ry='3' fill='%23ff7fa6'/%3E%3Crect x='29' y='38' width='6' height='5' rx='1' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <style>
   :root { --ink: #4a3218; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #7cc95a; }
-  body { font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink);
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; color: var(--ink);
     user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
   button { font-family: inherit; cursor: pointer; border: none; color: inherit; background: none; padding: 0; }
   #cv { position: fixed; inset: 0; z-index: 0; touch-action: none; cursor: none; }
@@ -208,7 +206,7 @@
 
 <script>
 'use strict';
-const VERSION = 'v1.2';
+const VERSION = 'v1.2.1';
 const $ = s => document.querySelector(s);
 const SAVE_KEY = 'mole-carnival-v1';
 const save = { stars: {}, best60: 0, music: true, sfx: true, voice: true, lang: 'zh', seenHelp: false, world: 0 };
@@ -219,7 +217,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function wpick(mix) { let s = 0; for (const k in mix) s += mix[k]; let r = Math.random() * s; for (const k in mix) { r -= mix[k]; if (r <= 0) return k; } return 'normal'; }
-const FONT = '"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif';
+const FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
 const TAU = Math.PI * 2;
 
 // ---------- 世界和地鼠 ----------
