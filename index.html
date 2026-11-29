@@ -206,7 +206,7 @@
 
 <script>
 'use strict';
-const VERSION = 'v1.2.1';
+const VERSION = 'v1.3';
 const $ = s => document.querySelector(s);
 const SAVE_KEY = 'mole-carnival-v1';
 const save = { stars: {}, best60: 0, music: true, sfx: true, voice: true, lang: 'zh', seenHelp: false, world: 0 };
@@ -1627,7 +1627,7 @@ function goTitle() {
   $('#bestLbl').textContent = [save.best60 ? `60 秒最高 ${save.best60}` : '', `闯关 ⭐ ${totalStars()}/${MAXL * 3}`].filter(Boolean).join(' · ');
 }
 function totalStars() { let s = 0; for (const k in save.stars) s += save.stars[k]; return s; }
-function unlocked(L) { return L === 1 || (save.stars[L - 1] || 0) > 0; }
+function unlocked(L) { return (L - 1) % 10 < 5 || (save.stars[L - 1] || 0) > 0; } // 每个世界前 5 关直接开放
 
 function renderLevels() {
   const w = save.world || 0;
