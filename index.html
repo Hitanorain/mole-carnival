@@ -51,7 +51,6 @@
 
   /* 首页 */
   #title { flex-direction: column; }
-  #home { position: fixed; z-index: 5; left: 14px; top: calc(var(--st) + 12px); cursor: pointer; }
   .tog { position: fixed; z-index: 5; right: 14px; top: calc(var(--st) + 12px); display: flex; gap: 10px; }
   .tcol { display: flex; flex-direction: column; align-items: center; gap: 14px; }
   .logo h1 { margin: 0; font-weight: normal; font-size: clamp(46px, 11vw, 84px); line-height: 1.05; letter-spacing: .04em; white-space: nowrap; }
@@ -107,15 +106,22 @@
   #safe { position: fixed; bottom: 0; left: 0; width: 1px; height: env(safe-area-inset-bottom, 0px); padding-top: env(safe-area-inset-top, 0px); pointer-events: none; visibility: hidden; }
   .ver { position: fixed; right: 12px; bottom: calc(var(--sb) + 6px); font-size: 12px; color: rgba(255, 255, 255, .7); }
   @media (max-height: 620px) { .menu { gap: 10px; padding: 14px 20px; } .tcol { gap: 8px; } .btn { padding: 9px 24px; font-size: 21px; } .logo h1 { font-size: 44px; } }
+/* 游戏厅统一返回按钮（各游戏相同）：左上角；标题 / 暂停 / 结算界面显示，正在操作时隐藏 */
+#hallHome{position:fixed;z-index:2147483000;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:inline-flex;align-items:center;gap:6px;height:40px;margin:0;padding:0 14px 0 10px;box-sizing:border-box;border-radius:20px;background:rgba(18,20,36,.62);color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:0 4px 14px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:600 15px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;letter-spacing:.08em;text-decoration:none;white-space:nowrap;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:opacity .25s,transform .1s}
+#hallHome:hover{background:rgba(18,20,36,.8)}
+#hallHome:active{transform:scale(.94)}
+#hallHome svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.hall-hide #hallHome{opacity:0;visibility:hidden;pointer-events:none}
+body:not(.hall-hide) #pauseBtn{visibility:hidden}
 </style>
 </head>
 <body>
+<a id="hallHome" href="https://hitanorain.github.io/" title="回到游戏厅" aria-label="回到游戏厅"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>游戏厅</span></a>
 <canvas id="cv"></canvas>
 <div id="safe"></div>
 <button class="rbtn ui" id="pauseBtn" aria-label="暂停" title="暂停"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
 
 <section id="title" class="screen on">
-  <a class="rbtn ui" id="home" href="https://hitanorain.github.io/" aria-label="回到游戏厅" title="回到游戏厅"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
   <div class="tog ui">
     <button class="rbtn" data-tog="music" aria-label="背景音乐" title="背景音乐">🎵</button>
     <button class="rbtn" data-tog="sfx" aria-label="音效" title="音效">🔔</button>
@@ -206,7 +212,7 @@
 
 <script>
 'use strict';
-const VERSION = 'v1.3';
+const VERSION = 'v1.3.1';
 const $ = s => document.querySelector(s);
 const SAVE_KEY = 'mole-carnival-v1';
 const save = { stars: {}, best60: 0, music: true, sfx: true, voice: true, lang: 'zh', seenHelp: false, world: 0 };
@@ -1763,6 +1769,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { pau
 window.addEventListener('resize', resize);
 
 $('#ver').textContent = VERSION;
+// 游戏厅按钮：有界面（标题 / 暂停 / 结算 / 菜单）时显示，正在打地鼠时隐藏
+setInterval(() => document.body.classList.toggle('hall-hide', !document.querySelector('.screen.on')), 100);
 syncTogs();
 resize();
 goTitle();
